@@ -39,7 +39,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p dist
-          go build -ldflags "-s -w" -o dist/${{ matrix.asset }} ./cmd/waterline
+          go build -ldflags "-s -w -X main.version=${GITHUB_REF_NAME}" -o dist/${{ matrix.asset }} ./cmd/waterline
 
       - name: Checksum
         shell: bash

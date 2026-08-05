@@ -7,6 +7,7 @@ package main
 
 import (
 	"fmt"
+	"os"
 	"strconv"
 	"time"
 
@@ -20,7 +21,21 @@ import (
 
 const tickEvery = 30 * time.Second
 
+var version = "dev" // overridden via -ldflags "-X main.version=..." in release builds
+
 func main() {
+	for _, arg := range os.Args[1:] {
+		switch arg {
+		case "-h", "--help":
+			fmt.Println("waterline — adaptive water reminder tray app")
+			fmt.Println("Usage: waterline")
+			fmt.Println("Runs as a background tray app. No flags needed for normal use.")
+			return
+		case "-v", "--version":
+			fmt.Println("waterline " + version)
+			return
+		}
+	}
 	systray.Run(onReady, onExit)
 }
 
